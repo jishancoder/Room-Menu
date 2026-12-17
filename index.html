@@ -99,7 +99,6 @@ footer b{color:var(--ink)}
 
 <footer>
   <b>Sarovar Hotels</b><br>
-  ★ NEW = newly added dish<br>
   Above rates are exclusive of all applicable government taxes.
 </footer>
 
@@ -245,14 +244,14 @@ const SECTIONS = [
 
 const slug=s=>s.toLowerCase().replace(/\s*\/\s*/g,' ').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const nav=document.getElementById('nav'), menu=document.getElementById('menu');
-const badge=t=>t.split(' ').map(c=>({v:'<span class="b v">Veg</span>',n:'<span class="b n">Non-Veg</span>',vg:'<span class="b vg">Vegan</span>',r:'<span class="b r">24/7</span>',nw:'<span class="b nw">New</span>'})[c]||'').join('');
+const badge=t=>t.split(' ').map(c=>({v:'<span class="b v">Veg</span>',n:'<span class="b n">Non-Veg</span>',vg:'<span class="b vg">Vegan</span>',r:'<span class="b r">24/7</span>'})[c]||'').join('');
 
 SECTIONS.forEach(s=>{
   nav.insertAdjacentHTML('beforeend',`<a href="#${s.id}">${s.t}</a>`);
   const items=s.items.map(([n,d,p,tags,variants])=>{
     const types=tags.split(' ').filter(x=>x!=='r').join(' ');
     const keys=tags.split(' ');
-    const priceHtml=variants?`<div>${variants.map(([k,v,f])=>`<div class="variant"><span>${k}${f?' <span class="b nw">New</span>':''}</span><span>₹${v}</span></div>`).join('')}</div>`
+    const priceHtml=variants?`<div>${variants.map(([k,v,f])=>`<div class="variant"><span>${k}</span><span>₹${v}</span></div>`).join('')}</div>`
       :(p?`<div class="price">₹${p}</div>`:'');
     return `<div class="item" data-tags="${keys.join(' ')}">
       <img class="ph" src="images/${slug(n)}.jpg" alt="${n}" loading="lazy" onerror="this.remove()">
