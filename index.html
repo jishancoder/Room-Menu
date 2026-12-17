@@ -56,6 +56,7 @@ section{margin-top:36px;scroll-margin-top:150px}
 .price small{font-family:Inter;font-size:11px;color:var(--muted);font-weight:400;display:block;text-align:right}
 .variant{display:flex;justify-content:space-between;font-size:13px;gap:10px;padding-top:4px}
 .variant span:last-child{color:var(--gold);font-weight:600}
+@media(max-width:679px){.item:has(.variant){flex-wrap:wrap}.item:has(.variant)>div:last-child{flex:0 0 100%}}
 footer{text-align:center;color:var(--muted);font-size:12px;padding:30px 16px 50px;border-top:1px solid var(--line)}
 footer b{color:var(--ink)}
 .chip[data-f="v"]{border-color:#2e7d32;color:#2e7d32}
